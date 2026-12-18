@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: madedock-auth
+    runtime: node
+    plan: free
+    branch: feat/pages-github-login
+    buildCommand: node --check _server/server.mjs
+    startCommand: APP_ORIGIN="${APP_ORIGIN:-$RENDER_EXTERNAL_URL}" node _server/server.mjs
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
