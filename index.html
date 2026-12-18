@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="madedock-service" content="">
+<title>MadeDock · 造物坞</title>
+<style>
+*{box-sizing:border-box}body{background:#101113;color:#f6f6fa;margin:0;font:16px/1.7 system-ui,sans-serif}main,header,footer{width:min(1080px,90%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:20px;flex-wrap:wrap}header{border-bottom:1px solid #303137}b{letter-spacing:-.5px;font-size:21px}i{display:inline-block;text-align:center;background:#747bea;color:white;width:36px;border-radius:10px;margin-right:10px;font-style:normal}main{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6vw;min-height:72vh;padding:44px 0}h1{font-size:clamp(36px,5vw,70px);line-height:1.18;letter-spacing:-.04em;margin:16px 0}em{color:#adb3ff;font-style:normal}p,footer,small{color:#adafbc}a{color:#d4d6ff;text-decoration:none}a:hover{text-decoration:underline}article{padding:clamp(22px,3vw,40px);border:1px solid #34343a;background:linear-gradient(155deg,#242744,#17181c 55%);border-radius:20px}button,#login{display:block;text-align:center;background:#eeeefe;color:#14151a;font:600 16px system-ui;padding:15px;border-radius:9px;border:none;cursor:pointer;margin:20px 0;width:100%}button{background:transparent;border:1px solid #42444c;color:#e8e9ff;font-size:14px}#login[hidden],[hidden]{display:none}footer{border-top:1px solid #303137;font-size:13px}#status{font-size:14px}svg{width:100%;margin-top:22px}path{stroke-dasharray:5 4;animation:flow 28s linear infinite}@keyframes flow{to{stroke-dashoffset:-450}}@media(prefers-reduced-motion:reduce){path{animation:none}}@media(max-width:760px){main{grid-template-columns:1fr;gap:8px}svg{display:none}}
+</style></head><body>
+<header><b><i>M</i>MadeDock</b><a href="https://github.com/Chenking-maker/madedock">GitHub ↗</a></header>
+<main><section><em>造物坞　/　个人作品库</em><h1>找到作品，<br>接着上次的灵感<br><em>继续做。</em></h1><p>把本地网页、AI 对话和代码仓库放进同一张项目卡片。</p><svg viewBox="0 0 500 94" fill="none" aria-hidden="true"></svg></section>
+<article><h2>进入你的作品库</h2><p>用 GitHub 确认身份，无需授权访问私有仓库。作品保存在使用作品库的浏览器中。</p><a id="login" hidden>使用 GitHub 登录 →</a><p id="status" role="status">正在检查登录配置…</p><button hidden id="backup">导出旧版作品库备份</button><small>从旧版迁移？请在原浏览器导出备份，登录后在「数据与设置」中恢复。备份不含原始文件。</small></article></main>
+<footer><span>MadeDock　·　Chenking</span><a href="https://github.com/Chenking-maker/madedock#start">使用与部署说明 ↗</a></footer>
+<script>
+const byId=id=>document.getElementById(id);
+for(let i=0;i<24;i++){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',`M0 ${32+i*2} C135 ${145-i*6} 295 ${-125+i*9} 500 ${70-i*2}`);
+ p.setAttribute('stroke',`hsl(${225+i*1.4} 85% 73% / .65)`);document.querySelector('svg').append(p);
+}
+const statusLine=byId('status');
+try{
+ const endpoint=new URL(document.querySelector('meta[name=madedock-service]').content);
+ if(endpoint.protocol!=='https:'||endpoint.origin===location.origin||endpoint.username||endpoint.password||endpoint.pathname!=='/'||endpoint.search||endpoint.hash)throw Error();
+ byId('login').href=endpoint.origin+'/auth/github';byId('login').hidden=false;
+ statusLine.textContent='授权后将在独立站点打开作品库。';
+}catch{statusLine.textContent='登录服务尚未接入。你仍可在这里导出旧版备份。'}
+try{
+ const old=localStorage.getItem('madedock.web.1');
+ if(Array.isArray(JSON.parse(old)?.items)){
+ byId('backup').hidden=false;byId('backup').onclick=()=>{
+ const a=document.createElement('a');a.download='MadeDock-legacy.json';a.href=URL.createObjectURL(new Blob([old],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+ }
+}catch{statusLine.append(' 无法读取旧版记录，请检查浏览器存储权限。')}
+</script></body></html>
